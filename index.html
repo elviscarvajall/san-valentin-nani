@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>San Valentín</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .yes {
+      background: #e63946;
+      color: white;
+    }
+
+    .no {
+      background: #ccc;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      text-align: left;
+      line-height: 1.6;
+      animation: fadeIn 1s ease;
+    }
+
+    /* Rosa animada */
+    .rose {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      margin: 30px auto;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .petal {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: crimson;
+      border-radius: 50% 50% 0 50%;
+      transform-origin: bottom right;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg); }
+    .petal:nth-child(2) { transform: rotate(90deg); }
+    .petal:nth-child(3) { transform: rotate(180deg); }
+    .petal:nth-child(4) { transform: rotate(270deg); }
+
+    .center {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 20px;
+      height: 20px;
+      background: darkred;
+      border-radius: 50%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="question">
+    <h1>¿Quieres leer el mensaje de Elvis?</h1>
+    <button class="yes" onclick="showMessage()">Sí</button>
+    <button class="no" onclick="hideAll()">No</button>
+  </div>
+
+  <div class="card hidden" id="content">
+    <div class="rose">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="message">
+      <p>Hola, espero que estés bien.</p>
+
+      <p>
+        Te hice este mensaje por motivo de San Valentín. De verdad espero que te
+        encuentres muy bien y que todo te esté fluyendo de la mejor manera.
+      </p>
+
+      <p>
+        Quiero dejar claro que este mensaje no es para pedirte nada ni para hablar
+        de temas pendientes. Simplemente quise hacerlo porque fuiste una de las
+        personas más importantes en mi vida y una parte muy grande de mi
+        crecimiento como persona, y eso es algo que siempre voy a valorar.
+      </p>
+
+      <p>
+        Espero que la pases súper bien hoy, y también que tu familia esté bien.
+      </p>
+
+      <p>
+        Solo quiero que sepas que, de mi parte, no existe ningún rencor ni odio
+        hacia ti. Siempre te voy a desear cosas buenas.
+      </p>
+
+      <p>Que estés bien. Bye.</p>
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById('question').classList.add('hidden');
+      document.getElementById('content').classList.remove('hidden');
+    }
+
+    function hideAll() {
+      document.getElementById('question').innerHTML = "<h1>Todo bien 🤍</h1><p>Que tengas un lindo día.</p>";
+    }
+  </script>
+
+</body>
+</html>
